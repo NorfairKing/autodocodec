@@ -1,0 +1,4 @@
+# Mutation-plugin config for the mutation check in flake.nix.
+#
+# Schema: Test.Syd.Mutation.Plugin.OptParse.MutationPluginConfig.
+debug: true

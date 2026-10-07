@@ -73,6 +73,17 @@
         backwardCompatibilityChecks // {
           forwardCompatibility = horizonPkgs.autodocodecRelease;
           release = haskellPackages.autodocodecRelease;
+          # Mutation testing over the libraries.  The test suites live in
+          # autodocodec-api-usage, so that package supplies the coverage
+          # rather than being instrumented itself.
+          mutation = haskellPackages.sydtest.mutationCheck {
+            name = "autodocodec";
+            configFile = ./mutation.yaml;
+            libraries = builtins.filter
+              (name: name != "autodocodec-api-usage")
+              (builtins.attrNames haskellPackages.autodocodecPackages);
+            tests = [ "autodocodec-api-usage" ];
+          };
           pre-commit = pre-commit-hooks.lib.${system}.run {
             src = ./.;
             hooks = {
