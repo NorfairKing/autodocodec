@@ -66,6 +66,15 @@ extra-source-files:
     test_resources/exact-error/these-error-invalid-discriminator.txt
     test_resources/exact-error/these-error-missing-discriminator.txt
     test_resources/exact-error/these-error-unknown-discriminator.txt
+    test_resources/json-object-schema/commented-fields.json
+    test_resources/json-object-schema/example.json
+    test_resources/json-object-schema/expression.json
+    test_resources/json-object-schema/legacy-object.json
+    test_resources/json-object-schema/legacy-value.json
+    test_resources/json-object-schema/lists-example.json
+    test_resources/json-object-schema/overlap.json
+    test_resources/json-object-schema/these.json
+    test_resources/json-object-schema/via.json
     test_resources/json-schema/ainur.json
     test_resources/json-schema/bool.json
     test_resources/json-schema/char.json
@@ -171,6 +180,7 @@ extra-source-files:
     test_resources/nix/options/dual-type.nix
     test_resources/nix/options/either-bool-text-type.nix
     test_resources/nix/options/either-either-bool-scientific-text-type.nix
+    test_resources/nix/options/empty-option.nix
     test_resources/nix/options/example-options.nix
     test_resources/nix/options/example-type.nix
     test_resources/nix/options/expression-options.nix
@@ -553,6 +563,7 @@ test-suite autodocodec-api-usage-test
       Autodocodec.ExactSpec
       Autodocodec.FormUrlEncodedSpec
       Autodocodec.MultipartSpec
+      Autodocodec.Nix.ExpressionSpec
       Autodocodec.Nix.OptionsSpec
       Autodocodec.Nix.RenderSpec
       Autodocodec.OpenAPISpec
@@ -594,6 +605,8 @@ test-suite autodocodec-api-usage-test
     , genvalidity-time
     , http-api-data
     , openapi3
+    , path
+    , path-io
     , pretty-show
     , safe-coloured-text
     , scientific
