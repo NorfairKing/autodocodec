@@ -18,7 +18,7 @@
     fast-myers-diff.flake = false;
     sydtest.url = "github:NorfairKing/sydtest";
     sydtest.flake = false;
-    opt-env-conf.url = "github:NorfairKing/opt-env-conf";
+    opt-env-conf.url = "github:NorfairKing/opt-env-conf?ref=nix-unset-options";
     opt-env-conf.flake = false;
     release-to-hackage.url = "github:NorfairKing/release-to-hackage";
   };
@@ -80,6 +80,7 @@
         backwardCompatibilityChecks // {
           release = haskellPackages.autodocodecRelease;
           expression-check = pkgs.callPackage ./nix/expression-check.nix { };
+          unset-options-check = pkgs.callPackage ./nix/unset-options-check.nix { };
           weeder-check = pkgs.weeder-nix.makeWeederCheck {
             weederToml = ./weeder.toml;
             inherit haskellPackages;
