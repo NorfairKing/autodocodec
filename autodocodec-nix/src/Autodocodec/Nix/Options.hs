@@ -485,9 +485,11 @@ unboundOptionExpression Option {..} =
                     -- of the type, like null for a nullOr, as the default.
                     Nothing ->
                       [ ( "defaultText",
-                          case optionDocumentedDefault of
-                            Nothing -> ExprAp (ExprVar "lib.literalMD") (ExprLitString undefaultedText)
-                            Just d -> ExprAp (ExprVar "lib.literalExpression") (ExprLitString (T.stripEnd (renderExpression (toNixExpressionViaCodec d))))
+                          ExprAp (ExprVar "lib.literalMD") $
+                            ExprLitString $
+                              case optionDocumentedDefault of
+                                Nothing -> undefaultedText
+                                Just d -> T.pack $ concat [T.unpack undefaultedText, ", interpreted as `", inlineNix d, "`"]
                         )
                       ]
                     Just d -> [("default", toNixExpressionViaCodec d)]
