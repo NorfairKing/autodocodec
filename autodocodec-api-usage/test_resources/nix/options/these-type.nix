@@ -30,11 +30,11 @@ let
 in
 definedSubmodule ["type"] {
   int = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = lib.types.int;
   };
   text = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = lib.types.str;
   };
   type = lib.mkOption {

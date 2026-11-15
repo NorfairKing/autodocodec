@@ -30,7 +30,7 @@ let
 in
 definedSubmodule ["name"] {
   domain = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     description = "Domain which the Valar rules over";
     type = lib.types.str;
   };

@@ -30,7 +30,7 @@ let
 in
 definedSubmodule ["required-non-empty"] {
   optional-non-empty = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     description = "optional non-empty list";
     type = lib.types.listOf lib.types.str;
   };

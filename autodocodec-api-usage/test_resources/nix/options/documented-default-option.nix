@@ -1,4 +1,4 @@
 { lib }:
 lib.mkOption {
-  defaultText = lib.literalMD "Left out, interpreted as `8000`";
+  defaultText = lib.literalMD "Unspecified, interpreted as `8000`";
 }

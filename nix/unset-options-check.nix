@@ -176,11 +176,11 @@ let
     lib.genAttrs (builtins.attrNames expectedDocumentedDefaults) defaultOf;
   expectedDocumentedDefaults = {
     "value.nullable" = lib.literalMD "Required";
-    "value.optional-or-null" = lib.literalMD "Left out";
-    "value.list" = lib.literalMD "Left out";
+    "value.optional-or-null" = lib.literalMD "Unspecified";
+    "value.list" = lib.literalMD "Unspecified";
     "value.with-default" = lib.literalExpression ''"default"'';
     "value.either-object.level" = lib.literalMD "`1` or `2`, depending on the first alternative that parses";
-    "value.either-object.mode" = lib.literalMD "`\"a\"` or left out, depending on the first alternative that parses";
+    "value.either-object.mode" = lib.literalMD "`\"a\"` or unspecified, depending on the first alternative that parses";
   };
   wrongDocumentedDefaults = lib.filterAttrs (name: d: d != expectedDocumentedDefaults.${name}) documentedDefaults;
 in

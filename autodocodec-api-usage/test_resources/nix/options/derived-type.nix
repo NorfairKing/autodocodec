@@ -56,12 +56,12 @@ definedSubmodule [
     type = lib.types.nullOr lib.types.str;
   };
   optional = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     description = "an optional text";
     type = lib.types.str;
   };
   optional-or-null = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     description = "an optional-or-null text";
     type = lib.types.nullOr lib.types.str;
   };

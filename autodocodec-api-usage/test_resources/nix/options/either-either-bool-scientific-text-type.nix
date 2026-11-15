@@ -30,20 +30,20 @@ let
 in
 definedSubmodule [] {
   Left = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = definedSubmodule [] {
       Left = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
         type = lib.types.bool;
       };
       Right = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
         type = lib.types.number;
       };
     };
   };
   Right = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = lib.types.str;
   };
 }

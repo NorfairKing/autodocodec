@@ -464,13 +464,13 @@ unboundOptionExpression Option {..} =
       undefaultedText = case optionRequirement of
         OptionRequired -> "Required"
         OptionOptional -> case catMaybes optionAlternativeDefaults of
-          [] -> "Left out"
+          [] -> "Unspecified"
           defaults ->
             T.pack $
               concat
                 [ orList $
                     map (\d -> concat ["`", inlineNix d, "`"]) defaults
-                      ++ ["left out" | Nothing `elem` optionAlternativeDefaults],
+                      ++ ["unspecified" | Nothing `elem` optionAlternativeDefaults],
                   ", depending on the first alternative that parses"
                 ]
    in ExprAp

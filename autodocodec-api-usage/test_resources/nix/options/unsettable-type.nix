@@ -33,59 +33,59 @@ definedSubmodule [
   "required"
 ] {
   "1st" = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = lib.types.str;
   };
   either = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = lib.types.oneOf [
       lib.types.str
       (definedSubmodule [] {
         one = lib.mkOption {
-          defaultText = lib.literalMD "Left out";
+          defaultText = lib.literalMD "Unspecified";
           type = lib.types.str;
         };
         two = lib.mkOption {
-          defaultText = lib.literalMD "Left out";
+          defaultText = lib.literalMD "Unspecified";
           type = lib.types.str;
         };
       })
     ];
   };
   either-list = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = lib.types.oneOf [
       (definedSubmodule [] {
         one = lib.mkOption {
-          defaultText = lib.literalMD "Left out";
+          defaultText = lib.literalMD "Unspecified";
           type = lib.types.str;
         };
         two = lib.mkOption {
-          defaultText = lib.literalMD "Left out";
+          defaultText = lib.literalMD "Unspecified";
           type = lib.types.str;
         };
       })
       (lib.types.listOf (definedSubmodule [] {
         one = lib.mkOption {
-          defaultText = lib.literalMD "Left out";
+          defaultText = lib.literalMD "Unspecified";
           type = lib.types.str;
         };
         two = lib.mkOption {
-          defaultText = lib.literalMD "Left out";
+          defaultText = lib.literalMD "Unspecified";
           type = lib.types.str;
         };
       }))
     ];
   };
   either-object = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = definedSubmodule ["both"] {
       a = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
         type = lib.types.str;
       };
       b = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
         type = lib.types.str;
       };
       both = lib.mkOption {
@@ -97,126 +97,126 @@ definedSubmodule [
         type = lib.types.int;
       };
       mode = lib.mkOption {
-        defaultText = lib.literalMD "`\"a\"` or left out, depending on the first alternative that parses";
+        defaultText = lib.literalMD "`\"a\"` or unspecified, depending on the first alternative that parses";
         type = lib.types.oneOf [
           lib.types.str
           lib.types.int
         ];
       };
       only-a = lib.mkOption {
-        defaultText = lib.literalMD "`\"x\"` or left out, depending on the first alternative that parses";
+        defaultText = lib.literalMD "`\"x\"` or unspecified, depending on the first alternative that parses";
         type = lib.types.str;
       };
     };
   };
   either-objects = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = definedSubmodule [] {
       a = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
         type = lib.types.str;
       };
       b = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
         type = lib.types.str;
       };
     };
   };
   list = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = lib.types.listOf (definedSubmodule [] {
       one = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
         type = lib.types.str;
       };
       two = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
         type = lib.types.str;
       };
     });
   };
   list-of-lists = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = lib.types.listOf (lib.types.listOf (definedSubmodule [] {
       one = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
         type = lib.types.str;
       };
       two = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
         type = lib.types.str;
       };
     }));
   };
   list-of-nullable = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = lib.types.listOf (lib.types.nullOr (definedSubmodule [] {
       one = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
         type = lib.types.str;
       };
       two = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
         type = lib.types.str;
       };
     }));
   };
   map = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = lib.types.attrsOf (definedSubmodule [] {
       one = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
         type = lib.types.str;
       };
       two = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
         type = lib.types.str;
       };
     });
   };
   mutually-recursive = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = definedSubmodule [] {
       relationshipToA = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
       };
     };
   };
   nested = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = definedSubmodule [] {
       one = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
         type = lib.types.str;
       };
       two = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
         type = lib.types.str;
       };
     };
   };
   nested-or-null = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = lib.types.nullOr (definedSubmodule [] {
       one = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
         type = lib.types.str;
       };
       two = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
         type = lib.types.str;
       };
     });
   };
   nested-required = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = definedSubmodule ["one"] {
       one = lib.mkOption {
         defaultText = lib.literalMD "Required";
         type = lib.types.str;
       };
       two = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
         type = lib.types.str;
       };
     };
@@ -230,45 +230,45 @@ definedSubmodule [
     type = lib.types.nullOr lib.types.str;
   };
   optional = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = lib.types.str;
   };
   optional-or-null = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = lib.types.nullOr lib.types.str;
   };
   recursive = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
   };
   required = lib.mkOption {
     defaultText = lib.literalMD "Required";
     type = lib.types.str;
   };
   strings-or-list = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = lib.types.oneOf [
       (lib.types.listOf lib.types.str)
       (lib.types.listOf (definedSubmodule [] {
         one = lib.mkOption {
-          defaultText = lib.literalMD "Left out";
+          defaultText = lib.literalMD "Unspecified";
           type = lib.types.str;
         };
         two = lib.mkOption {
-          defaultText = lib.literalMD "Left out";
+          defaultText = lib.literalMD "Unspecified";
           type = lib.types.str;
         };
       }))
     ];
   };
   these = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = definedSubmodule ["type"] {
       int = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
         type = lib.types.int;
       };
       text = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
         type = lib.types.str;
       };
       type = lib.mkOption {
@@ -282,16 +282,16 @@ definedSubmodule [
     };
   };
   value-or-list = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = lib.types.oneOf [
       lib.types.unspecified
       (lib.types.listOf (definedSubmodule [] {
         one = lib.mkOption {
-          defaultText = lib.literalMD "Left out";
+          defaultText = lib.literalMD "Unspecified";
           type = lib.types.str;
         };
         two = lib.mkOption {
-          defaultText = lib.literalMD "Left out";
+          defaultText = lib.literalMD "Unspecified";
           type = lib.types.str;
         };
       }))
