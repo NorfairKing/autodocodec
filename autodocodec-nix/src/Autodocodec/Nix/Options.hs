@@ -109,7 +109,7 @@ objectCodecNixOptions =
             optionDefault = Nothing,
             optionAlternativeDefaults = [],
             optionRequirement = requirement,
-            optionDefaultText = Nothing
+            optionDocumentedDefault = Nothing
           }
       requiredByEither :: OptionRequirement -> OptionRequirement -> OptionRequirement
       requiredByEither r1 r2 = case r1 of
@@ -129,7 +129,7 @@ objectCodecNixOptions =
                       optionDefault = Nothing,
                       optionAlternativeDefaults = [],
                       optionRequirement = OptionRequired,
-                      optionDefaultText = Nothing
+                      optionDocumentedDefault = Nothing
                     }
                 )
                 $ case map (go . snd) $ M.elems byDiscriminator of
@@ -146,7 +146,7 @@ objectCodecNixOptions =
                 optionDefault = Just $ toJSONVia c defaultValue,
                 optionAlternativeDefaults = [],
                 optionRequirement = OptionOptional,
-                optionDefaultText = Nothing
+                optionDocumentedDefault = Nothing
               }
         OptionalKeyWithOmittedDefaultCodec key c defaultValue mDesc ->
           M.singleton
@@ -157,7 +157,7 @@ objectCodecNixOptions =
                 optionDefault = Just $ toJSONVia c defaultValue,
                 optionAlternativeDefaults = [],
                 optionRequirement = OptionOptional,
-                optionDefaultText = Nothing
+                optionDocumentedDefault = Nothing
               }
         PureCodec _ -> M.empty
         ApCodec c1 c2 ->
@@ -239,9 +239,9 @@ mergeOption o1 o2 =
           then optionDefault o1
           else Nothing,
       optionAlternativeDefaults = nubOrd (optionAlternativeDefaults o1 ++ optionAlternativeDefaults o2),
-      optionDefaultText =
-        if optionDefaultText o1 == optionDefaultText o2
-          then optionDefaultText o1
+      optionDocumentedDefault =
+        if optionDocumentedDefault o1 == optionDocumentedDefault o2
+          then optionDocumentedDefault o1
           else Nothing,
       optionType =
         ( \ot1 ot2 ->
@@ -301,9 +301,10 @@ data Option = Option
     -- The option then has no default, and its documentation lists these.
     optionAlternativeDefaults :: ![Maybe JSON.Value],
     optionRequirement :: !OptionRequirement,
-    -- | Markdown that documents the default of an option without one, for
-    -- when whatever reads the value applies a default that Nix does not know.
-    optionDefaultText :: !(Maybe Text)
+    -- | The default that whatever reads the value applies when the option is
+    -- left out, for an option without a default in Nix.
+    -- It is only documented, so that the value still leaves the option out.
+    optionDocumentedDefault :: !(Maybe JSON.Value)
   }
   deriving (Show, Eq, Ord)
 
@@ -321,7 +322,7 @@ emptyOption =
       optionDefault = Nothing,
       optionAlternativeDefaults = [],
       optionRequirement = OptionOptional,
-      optionDefaultText = Nothing
+      optionDocumentedDefault = Nothing
     }
 
 simplifyOption :: Option -> Option
@@ -482,7 +483,13 @@ unboundOptionExpression Option {..} =
                   case optionDefault of
                     -- The documentation would otherwise give the empty value
                     -- of the type, like null for a nullOr, as the default.
-                    Nothing -> [("defaultText", ExprAp (ExprVar "lib.literalMD") (ExprLitString (fromMaybe undefaultedText optionDefaultText)))]
+                    Nothing ->
+                      [ ( "defaultText",
+                          case optionDocumentedDefault of
+                            Nothing -> ExprAp (ExprVar "lib.literalMD") (ExprLitString undefaultedText)
+                            Just d -> ExprAp (ExprVar "lib.literalExpression") (ExprLitString (T.stripEnd (renderExpression (toNixExpressionViaCodec d))))
+                        )
+                      ]
                     Just d -> [("default", toNixExpressionViaCodec d)]
                 ]
         )

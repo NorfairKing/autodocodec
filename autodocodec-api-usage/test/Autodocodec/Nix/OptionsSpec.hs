@@ -210,10 +210,10 @@ spec = do
         "test_resources/nix/options/empty-option.nix"
         (renderOption emptyOption)
 
-    it "renders the documented default of an option without a default as before" $
+    it "renders the documented default of an option without a default in Nix as before" $
       pureGoldenTextFile
-        "test_resources/nix/options/default-text-option.nix"
-        (renderOption emptyOption {optionDefaultText = Just "`8000`"})
+        "test_resources/nix/options/documented-default-option.nix"
+        (renderOption emptyOption {optionDocumentedDefault = Just (JSON.Number 8000)})
 
   describe "optionExpr" $
     it "builds what optionExpression builds" $
