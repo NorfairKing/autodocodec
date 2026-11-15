@@ -45,7 +45,9 @@ definedSubmodule ["required-non-empty"] {
     type = lib.types.listOf lib.types.int;
   };
   required-non-empty = lib.mkOption {
-    defaultText = lib.literalMD "None, required";
+    defaultText = lib.literalMD "None, required" // {
+      required = true;
+    };
     description = "required non-empty list";
     type = lib.types.listOf lib.types.str;
   };

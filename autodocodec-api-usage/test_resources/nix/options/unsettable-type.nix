@@ -88,7 +88,9 @@ definedSubmodule [
         type = lib.types.str;
       };
       both = lib.mkOption {
-        defaultText = lib.literalMD "None, required";
+        defaultText = lib.literalMD "None, required" // {
+          required = true;
+        };
         type = lib.types.str;
       };
       level = lib.mkOption {
@@ -206,7 +208,9 @@ definedSubmodule [
   nested-required = lib.mkOption {
     type = definedSubmodule ["one"] {
       one = lib.mkOption {
-        defaultText = lib.literalMD "None, required";
+        defaultText = lib.literalMD "None, required" // {
+          required = true;
+        };
         type = lib.types.str;
       };
       two = lib.mkOption {
@@ -220,7 +224,9 @@ definedSubmodule [
     type = lib.types.nullOr lib.types.str;
   };
   nullable = lib.mkOption {
-    defaultText = lib.literalMD "None, required";
+    defaultText = lib.literalMD "None, required" // {
+      required = true;
+    };
     type = lib.types.nullOr lib.types.str;
   };
   optional = lib.mkOption {
@@ -235,7 +241,9 @@ definedSubmodule [
     defaultText = lib.literalMD "Unspecified";
   };
   required = lib.mkOption {
-    defaultText = lib.literalMD "None, required";
+    defaultText = lib.literalMD "None, required" // {
+      required = true;
+    };
     type = lib.types.str;
   };
   strings-or-list = lib.mkOption {
@@ -265,7 +273,9 @@ definedSubmodule [
         type = lib.types.str;
       };
       type = lib.mkOption {
-        defaultText = lib.literalMD "None, required";
+        defaultText = lib.literalMD "None, required" // {
+          required = true;
+        };
         type = lib.types.enum [
           "both"
           "that"

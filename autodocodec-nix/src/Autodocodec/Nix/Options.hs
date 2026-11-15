@@ -493,11 +493,19 @@ unboundOptionExpression Option {..} =
                     -- of the type, like null for a nullOr, as the default.
                     Nothing ->
                       [ ( "defaultText",
-                          ExprAp (ExprVar "lib.literalMD") $
-                            ExprLitString $
-                              case optionDocumentedDefault of
-                                Nothing -> undefaultedText
-                                Just d -> T.pack $ concat [T.unpack undefaultedText, ", interpreted as `", inlineNix d, "`"]
+                          let text =
+                                ExprAp (ExprVar "lib.literalMD") $
+                                  ExprLitString $
+                                    case optionDocumentedDefault of
+                                      Nothing -> undefaultedText
+                                      Just d -> T.pack $ concat [T.unpack undefaultedText, ", interpreted as `", inlineNix d, "`"]
+                           in -- The documentation keeps the other fields of a
+                              -- defaultText, so that whatever renders it can
+                              -- tell a required option apart without reading
+                              -- the text.
+                              case optionRequirement of
+                                OptionRequired -> ExprUpdate text (ExprAttrSet (M.singleton "required" (ExprLitBool True)))
+                                OptionOptional -> text
                         )
                       | not isUnspecifiedSubmodule
                       ]

@@ -36,12 +36,16 @@ definedSubmodule [
   "text"
 ] {
   bool = lib.mkOption {
-    defaultText = lib.literalMD "None, required";
+    defaultText = lib.literalMD "None, required" // {
+      required = true;
+    };
     description = "a bool";
     type = lib.types.bool;
   };
   fruit = lib.mkOption {
-    defaultText = lib.literalMD "None, required";
+    defaultText = lib.literalMD "None, required" // {
+      required = true;
+    };
     description = "fruit!!";
     type = lib.types.enum [
       "Apple"
@@ -51,7 +55,9 @@ definedSubmodule [
     ];
   };
   maybe = lib.mkOption {
-    defaultText = lib.literalMD "None, required";
+    defaultText = lib.literalMD "None, required" // {
+      required = true;
+    };
     description = "a maybe text";
     type = lib.types.nullOr lib.types.str;
   };
@@ -76,7 +82,9 @@ definedSubmodule [
     type = lib.types.listOf lib.types.str;
   };
   shape = lib.mkOption {
-    defaultText = lib.literalMD "None, required";
+    defaultText = lib.literalMD "None, required" // {
+      required = true;
+    };
     description = "shape!?";
     type = lib.types.enum [
       "circle"
@@ -93,7 +101,9 @@ definedSubmodule [
     ];
   };
   text = lib.mkOption {
-    defaultText = lib.literalMD "None, required";
+    defaultText = lib.literalMD "None, required" // {
+      required = true;
+    };
     description = "a text";
     type = lib.types.str;
   };

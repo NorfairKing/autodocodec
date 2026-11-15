@@ -175,7 +175,7 @@ let
     in
     lib.genAttrs (builtins.attrNames expectedDocumentedDefaults) defaultOf;
   expectedDocumentedDefaults = {
-    "value.nullable" = lib.literalMD "None, required";
+    "value.nullable" = lib.literalMD "None, required" // { required = true; };
     "value.optional-or-null" = lib.literalMD "Unspecified";
     "value.list" = lib.literalMD "Unspecified";
     "value.nested" = null;

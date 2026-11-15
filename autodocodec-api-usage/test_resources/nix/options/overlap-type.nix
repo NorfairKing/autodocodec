@@ -40,7 +40,9 @@ definedSubmodule ["type"] {
     type = lib.types.str;
   };
   type = lib.mkOption {
-    defaultText = lib.literalMD "None, required";
+    defaultText = lib.literalMD "None, required" // {
+      required = true;
+    };
     type = lib.types.enum [
       "b"
       "a"
