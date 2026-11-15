@@ -462,7 +462,7 @@ unboundOptionExpression Option {..} =
         lastWord : rest -> unwords [intercalate ", " (reverse rest), "or", lastWord]
       undefaultedText :: Text
       undefaultedText = case optionRequirement of
-        OptionRequired -> "Required"
+        OptionRequired -> "None, required"
         OptionOptional -> case catMaybes optionAlternativeDefaults of
           [] -> "Unspecified"
           defaults ->

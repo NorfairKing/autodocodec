@@ -48,12 +48,12 @@ definedSubmodule [
     type = lib.types.nullOr lib.types.str;
   };
   required = lib.mkOption {
-    defaultText = lib.literalMD "Required";
+    defaultText = lib.literalMD "None, required";
     description = "the required field\nmore about the required field";
     type = lib.types.str;
   };
   undescribed = lib.mkOption {
-    defaultText = lib.literalMD "Required";
+    defaultText = lib.literalMD "None, required";
     description = "all this field has to say";
     type = lib.types.str;
   };

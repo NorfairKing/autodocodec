@@ -33,12 +33,12 @@ definedSubmodule [
   "two"
 ] {
   one = lib.mkOption {
-    defaultText = lib.literalMD "Required";
+    defaultText = lib.literalMD "None, required";
     description = "first field";
     type = lib.types.str;
   };
   two = lib.mkOption {
-    defaultText = lib.literalMD "Required";
+    defaultText = lib.literalMD "None, required";
     description = "second field";
     type = lib.types.str;
   };

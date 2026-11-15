@@ -35,7 +35,7 @@ definedSubmodule ["name"] {
     type = lib.types.str;
   };
   name = lib.mkOption {
-    defaultText = lib.literalMD "Required";
+    defaultText = lib.literalMD "None, required";
     description = "Name of the Maiar";
     type = lib.types.str;
   };
