@@ -78,7 +78,6 @@ definedSubmodule [
     ];
   };
   either-object = lib.mkOption {
-    defaultText = lib.literalMD "Unspecified";
     type = definedSubmodule ["both"] {
       a = lib.mkOption {
         defaultText = lib.literalMD "Unspecified";
@@ -110,7 +109,6 @@ definedSubmodule [
     };
   };
   either-objects = lib.mkOption {
-    defaultText = lib.literalMD "Unspecified";
     type = definedSubmodule [] {
       a = lib.mkOption {
         defaultText = lib.literalMD "Unspecified";
@@ -175,7 +173,6 @@ definedSubmodule [
     });
   };
   mutually-recursive = lib.mkOption {
-    defaultText = lib.literalMD "Unspecified";
     type = definedSubmodule [] {
       relationshipToA = lib.mkOption {
         defaultText = lib.literalMD "Unspecified";
@@ -183,7 +180,6 @@ definedSubmodule [
     };
   };
   nested = lib.mkOption {
-    defaultText = lib.literalMD "Unspecified";
     type = definedSubmodule [] {
       one = lib.mkOption {
         defaultText = lib.literalMD "Unspecified";
@@ -196,7 +192,6 @@ definedSubmodule [
     };
   };
   nested-or-null = lib.mkOption {
-    defaultText = lib.literalMD "Unspecified";
     type = lib.types.nullOr (definedSubmodule [] {
       one = lib.mkOption {
         defaultText = lib.literalMD "Unspecified";
@@ -209,7 +204,6 @@ definedSubmodule [
     });
   };
   nested-required = lib.mkOption {
-    defaultText = lib.literalMD "Unspecified";
     type = definedSubmodule ["one"] {
       one = lib.mkOption {
         defaultText = lib.literalMD "Required";
@@ -261,7 +255,6 @@ definedSubmodule [
     ];
   };
   these = lib.mkOption {
-    defaultText = lib.literalMD "Unspecified";
     type = definedSubmodule ["type"] {
       int = lib.mkOption {
         defaultText = lib.literalMD "Unspecified";

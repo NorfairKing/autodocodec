@@ -473,6 +473,14 @@ unboundOptionExpression Option {..} =
                       ++ ["unspecified" | Nothing `elem` optionAlternativeDefaults],
                   ", depending on the first alternative that parses"
                 ]
+      -- The documentation gives a submodule no default, and a submodule that
+      -- is not specified leaves each of its options to its own default, so
+      -- there is nothing to say about it.
+      isUnspecifiedSubmodule :: Bool
+      isUnspecifiedSubmodule = case (optionRequirement, optionAlternativeDefaults, optionDocumentedDefault, optionType) of
+        (OptionOptional, [], Nothing, Just (OptionTypeSubmodule _)) -> True
+        (OptionOptional, [], Nothing, Just (OptionTypeNullOr (OptionTypeSubmodule _))) -> True
+        _ -> False
    in ExprAp
         (ExprVar "lib.mkOption")
         ( ExprAttrSet $
@@ -491,6 +499,7 @@ unboundOptionExpression Option {..} =
                                 Nothing -> undefaultedText
                                 Just d -> T.pack $ concat [T.unpack undefaultedText, ", interpreted as `", inlineNix d, "`"]
                         )
+                      | not isUnspecifiedSubmodule
                       ]
                     Just d -> [("default", toNixExpressionViaCodec d)]
                 ]

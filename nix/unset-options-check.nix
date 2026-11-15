@@ -178,6 +178,8 @@ let
     "value.nullable" = lib.literalMD "Required";
     "value.optional-or-null" = lib.literalMD "Unspecified";
     "value.list" = lib.literalMD "Unspecified";
+    "value.nested" = null;
+    "value.nested-or-null" = null;
     "value.with-default" = lib.literalExpression ''"default"'';
     "value.either-object.level" = lib.literalMD "`1` or `2`, depending on the first alternative that parses";
     "value.either-object.mode" = lib.literalMD "`\"a\"` or unspecified, depending on the first alternative that parses";
