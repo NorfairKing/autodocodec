@@ -108,7 +108,8 @@ objectCodecNixOptions =
             optionDescription = optionDescriptionFor mDesc c,
             optionDefault = Nothing,
             optionAlternativeDefaults = [],
-            optionRequirement = requirement
+            optionRequirement = requirement,
+            optionDefaultText = Nothing
           }
       requiredByEither :: OptionRequirement -> OptionRequirement -> OptionRequirement
       requiredByEither r1 r2 = case r1 of
@@ -127,7 +128,8 @@ objectCodecNixOptions =
                       optionDescription = Nothing,
                       optionDefault = Nothing,
                       optionAlternativeDefaults = [],
-                      optionRequirement = OptionRequired
+                      optionRequirement = OptionRequired,
+                      optionDefaultText = Nothing
                     }
                 )
                 $ case map (go . snd) $ M.elems byDiscriminator of
@@ -143,7 +145,8 @@ objectCodecNixOptions =
                 optionDescription = optionDescriptionFor mDesc c,
                 optionDefault = Just $ toJSONVia c defaultValue,
                 optionAlternativeDefaults = [],
-                optionRequirement = OptionOptional
+                optionRequirement = OptionOptional,
+                optionDefaultText = Nothing
               }
         OptionalKeyWithOmittedDefaultCodec key c defaultValue mDesc ->
           M.singleton
@@ -153,7 +156,8 @@ objectCodecNixOptions =
                 optionDescription = optionDescriptionFor mDesc c,
                 optionDefault = Just $ toJSONVia c defaultValue,
                 optionAlternativeDefaults = [],
-                optionRequirement = OptionOptional
+                optionRequirement = OptionOptional,
+                optionDefaultText = Nothing
               }
         PureCodec _ -> M.empty
         ApCodec c1 c2 ->
@@ -235,6 +239,10 @@ mergeOption o1 o2 =
           then optionDefault o1
           else Nothing,
       optionAlternativeDefaults = nubOrd (optionAlternativeDefaults o1 ++ optionAlternativeDefaults o2),
+      optionDefaultText =
+        if optionDefaultText o1 == optionDefaultText o2
+          then optionDefaultText o1
+          else Nothing,
       optionType =
         ( \ot1 ot2 ->
             simplifyOptionType $
@@ -292,7 +300,10 @@ data Option = Option
     -- ('Just'), or leave it out ('Nothing').
     -- The option then has no default, and its documentation lists these.
     optionAlternativeDefaults :: ![Maybe JSON.Value],
-    optionRequirement :: !OptionRequirement
+    optionRequirement :: !OptionRequirement,
+    -- | Markdown that documents the default of an option without one, for
+    -- when whatever reads the value applies a default that Nix does not know.
+    optionDefaultText :: !(Maybe Text)
   }
   deriving (Show, Eq, Ord)
 
@@ -309,7 +320,8 @@ emptyOption =
       optionDescription = Nothing,
       optionDefault = Nothing,
       optionAlternativeDefaults = [],
-      optionRequirement = OptionOptional
+      optionRequirement = OptionOptional,
+      optionDefaultText = Nothing
     }
 
 simplifyOption :: Option -> Option
@@ -470,7 +482,7 @@ unboundOptionExpression Option {..} =
                   case optionDefault of
                     -- The documentation would otherwise give the empty value
                     -- of the type, like null for a nullOr, as the default.
-                    Nothing -> [("defaultText", ExprAp (ExprVar "lib.literalMD") (ExprLitString undefaultedText))]
+                    Nothing -> [("defaultText", ExprAp (ExprVar "lib.literalMD") (ExprLitString (fromMaybe undefaultedText optionDefaultText)))]
                     Just d -> [("default", toNixExpressionViaCodec d)]
                 ]
         )

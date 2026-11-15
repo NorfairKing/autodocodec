@@ -5,7 +5,8 @@
 ### Added
 
 * `ExprLam`, `ExprLet`, `ExprIf`, `ExprUpdate` and `ExprSelect`.
-* `optionRequirement` and `optionAlternativeDefaults` in `Option`.
+* `optionRequirement`, `optionAlternativeDefaults` and `optionDefaultText` in
+  `Option`.
 
 ### Changed
 

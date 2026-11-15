@@ -178,6 +178,7 @@ extra-source-files:
     test_resources/nix/options/commented-fields-type.nix
     test_resources/nix/options/const-type.nix
     test_resources/nix/options/day-type.nix
+    test_resources/nix/options/default-text-option.nix
     test_resources/nix/options/derived-type.nix
     test_resources/nix/options/difftime-type.nix
     test_resources/nix/options/dlist-text-type.nix

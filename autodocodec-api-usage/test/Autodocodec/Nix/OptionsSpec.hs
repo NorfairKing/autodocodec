@@ -204,11 +204,16 @@ spec = do
       simplifyOption (emptyOption {optionType = Just (OptionTypeNullOr OptionTypeNull)})
         `shouldBe` emptyOption {optionType = Just OptionTypeNull}
 
-  describe "renderOption" $
+  describe "renderOption" $ do
     it "renders an option with nothing set as before" $
       pureGoldenTextFile
         "test_resources/nix/options/empty-option.nix"
         (renderOption emptyOption)
+
+    it "renders the documented default of an option without a default as before" $
+      pureGoldenTextFile
+        "test_resources/nix/options/default-text-option.nix"
+        (renderOption emptyOption {optionDefaultText = Just "`8000`"})
 
   describe "optionExpr" $
     it "builds what optionExpression builds" $
