@@ -2,6 +2,11 @@
 
 ## [0.2.0.0] - 2026-11-14
 
+### Added
+
+* `ExprLam`, `ExprLet`, `ExprIf`, `ExprUpdate` and `ExprSelect`.
+* `optionRequirement` and `optionAlternativeDefaults` in `Option`.
+
 ### Changed
 
 * A key that may be left out no longer defaults to `null`, and is left out of
@@ -19,11 +24,6 @@
 ### Fixed
 
 * The discriminator of a discriminated union is an enum.
-
-### Added
-
-* `ExprLam`, `ExprLet`, `ExprIf`, `ExprUpdate` and `ExprSelect`.
-* `optionRequirement` and `optionAlternativeDefaults` in `Option`.
 
 ## [0.1.1.1] - 2026-11-14
 
