@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.0.2] - 2026-12-04
+
+### Changed
+
+* Compatibility with swagger2 >=2.9.
+
 ## [0.1.0.1] - 2026-07-14
 
 ### Changed
