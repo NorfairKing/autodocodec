@@ -1,3 +1,4 @@
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE DataKinds #-}
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE LambdaCase #-}
@@ -12,7 +13,15 @@ import Autodocodec
 import Control.Monad
 import Data.Foldable (toList)
 import qualified Data.HashMap.Strict as HashMap
+
+-- Since version 2.9, swagger2 wraps the insert-ordered-containers map in a
+-- newtype of its own, to keep its JSON encoding across
+-- insert-ordered-containers 0.3.
+#if MIN_VERSION_swagger2(2,9,0)
+import qualified Data.HashMap.Strict.InsOrd.Compat as InsOrdHashMap
+#else
 import qualified Data.HashMap.Strict.InsOrd as InsOrdHashMap
+#endif
 import Data.List
 import Data.Proxy
 import Data.Scientific

@@ -1,3 +1,4 @@
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE DataKinds #-}
 {-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE GADTs #-}
@@ -19,7 +20,15 @@ import qualified Data.Aeson as Aeson
 import qualified Data.Foldable as Foldable
 import Data.HashMap.Strict (HashMap)
 import qualified Data.HashMap.Strict as HashMap
+
+-- Since version 3.2.5, openapi3 wraps the insert-ordered-containers map in a
+-- newtype of its own, to keep its JSON encoding across
+-- insert-ordered-containers 0.3.
+#if MIN_VERSION_openapi3(3,2,5)
+import qualified Data.HashMap.Strict.InsOrd.Compat as InsOrdHashMap
+#else
 import qualified Data.HashMap.Strict.InsOrd as InsOrdHashMap
+#endif
 import Data.OpenApi as OpenAPI
 import Data.OpenApi.Declare as OpenAPI
 import Data.Proxy
