@@ -3,7 +3,7 @@
 }:
 mkDerivation {
   pname = "autodocodec-swagger2";
-  version = "0.1.0.1";
+  version = "0.1.0.2";
   src = ./.;
   libraryHaskellDepends = [
     aeson autodocodec base insert-ordered-containers scientific
